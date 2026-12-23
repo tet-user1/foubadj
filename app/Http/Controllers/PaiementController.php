@@ -123,6 +123,8 @@ class PaiementController extends Controller
                 return redirect()->away($response['redirect_url']);
             }
 
+            Log::error('❌ Réponse PayTech brute', ['response' => $response]);
+            
             throw new \Exception('Erreur PayTech : ' . ($response['error'] ?? 'réponse invalide'));
 
         } catch (\Throwable $e) {
