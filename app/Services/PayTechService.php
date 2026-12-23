@@ -76,7 +76,12 @@ class PayTechService
                 ];
             }
 
-            $erreur = $body['message'] ?? $body['error'] ?? $body['errors'] ?? 'Erreur inconnue PayTech';
+            $erreur = $body['message'] ?? $body['error'] ?? $body['errors']
+    ?? ('HTTP ' . $response->status() . ' : ' . substr($response->body(), 0, 300));
+
+if (is_array($erreur)) {
+    $erreur = json_encode($erreur, JSON_UNESCAPED_UNICODE);
+}
 
             return [
                 'success' => 0,
